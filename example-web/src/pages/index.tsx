@@ -4,11 +4,11 @@ import { CardanoWallet, MeshBadge, useWallet } from "@meshsdk/react";
 import axios from "axios";
 import {
   applyCborEncoding,
+  BlockfrostProvider,
   byteString,
   conStr0,
   deserializeAddress,
   deserializeDatum,
-  MaestroProvider,
   pubKeyHash,
   resolveScriptHash,
   stringToHex,
@@ -17,10 +17,9 @@ import { HelloWorldSpendBlueprint } from "../components/blueprint";
 
 const inter = Inter({ subsets: ["latin"] });
 
-const provider = new MaestroProvider({
-  network: "Preprod",
-  apiKey: process.env.NEXT_PUBLIC_MAESTRO_API_KEY!,
-});
+const provider = new BlockfrostProvider(
+  process.env.NEXT_PUBLIC_BLOCKFROST_API_KEY!
+);
 
 const blueprint = new HelloWorldSpendBlueprint();
 

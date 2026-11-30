@@ -1,7 +1,5 @@
 use serde::Deserialize;
 
-// use crate::provider::maestro::utils::last_updated::LastUpdated;
-
 #[derive(Deserialize, Debug, Clone)]
 pub struct BlockfrostAccountInfo {
     pub active: bool,

@@ -21,7 +21,6 @@ jobs:
     runs-on: ${{ matrix.os }}
 
     env:
-      MAESTRO_API_KEY: ${{ secrets.MAESTRO_API_KEY }}
       BLOCKFROST_PREPROD_PROJECT_ID: ${{ secrets.BLOCKFROST_PREPROD_PROJECT_ID }}
 
     steps:
@@ -80,7 +79,7 @@ jobs:
           --verbose
 
       - name: Create .env file
-        run: echo "MAESTRO_API_KEY=${MAESTRO_API_KEY}" > packages/whisky/.env
+        run: echo "BLOCKFROST_PREPROD_PROJECT_ID=${BLOCKFROST_PREPROD_PROJECT_ID}" > packages/whisky/.env
 
       - name: Run all tests (without coverage)
         if: matrix.os != 'ubuntu-latest'
