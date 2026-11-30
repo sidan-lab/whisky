@@ -36,7 +36,6 @@ wallet = ["csl", "dep:whisky-wallet"]
 provider = [
     "csl",
     "dep:whisky-provider",
-    "dep:maestro-rust-sdk",
     "dep:reqwest",
     "dep:tokio",
     "dep:futures",
@@ -72,7 +71,6 @@ whisky-wallet = { version = "1.0.25", path = "../whisky-wallet", optional = true
 
 # Optional - provider feature
 whisky-provider = { version = "1.0.25", path = "../whisky-provider", optional = true }
-maestro-rust-sdk = { version = "1.1.3", optional = true }
 reqwest = { version = "0.12.5", optional = true }
 tokio = { version = "1.38.0", features = ["macros", "rt-multi-thread"], optional = true }
 futures = { version = "0.3.31", optional = true }
